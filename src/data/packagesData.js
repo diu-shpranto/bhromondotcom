@@ -753,6 +753,58 @@ categories: ["Single", "Family", "Group"],
     { name: "নীলাচল", image: "/images/places/nilachal.jpg" },
   ],
 },
+// ================= SAVARIAN — SAINT MARTIN PREMIUM =================
+{
+  id: 922,
+  destinationSlug: "saintmartin",
+  companyId: 4,
+  categories: ["Single", "Family", "Couple", "Group"],
+  title: "সেন্টমার্টিন Premium Tour",
+  location: "সেন্টমার্টিন",
+  duration: "৪ রাত ৩ দিন",
+  tourStart: "০৩ ডিসেম্বর ২০২৬",
+  image: "/images/destinations/saintmartin/cover.jpg",
+  pricing: { perPerson: 11999, couplePrice: 34000 },
+  description:
+    "সাভারিয়ান ট্যুর এন্ড ট্রাভেল গ্রুপের সেন্টমার্টিন Premium Tour — নভেম্বর, ডিসেম্বর ও জানুয়ারিতে প্রতি বৃহস্পতিবার রাতে ঢাকা (আরামবাগ) থেকে যাত্রা, সোমবার ভোরে ফেরা। ডিসেম্বরে যাত্রা: ৩, ১০, ১৭, ২৪ ও ৩১ ডিসেম্বর। দাম ৳১১,৯৯৯ থেকে (৪ জন এক রুমে; ৩ জন ৳১৩,০০০, ২ জন ৳১৪,৫০০)। Green Beach Resort / Honeymoon Eco Cottage-এ সেন্টমার্টিনে ২ রাত। যাওয়া-আসা এসি বিজনেস/স্যুট-ক্লাস বাস, সিটসহ জাহাজ, ৮ বেলা খাবার (২টি BBQ সহ), গাইড। কাপল রুম ৳৩৪,০০০–৬৮,০০০ (রুমভেদে)। স্লিপার সিট +৳১,০০০/জন। বুকিং মানি ৳৫,০০০/জন (ফেরতযোগ্য নয়)।",
+  included: [
+    "ঢাকা–কক্সবাজার–ঢাকা এসি বিজনেস/স্যুট-ক্লাস বাস",
+    "কক্সবাজার–সেন্টমার্টিন যাওয়া-আসা সিটসহ জাহাজ",
+    "ডলফিন মোড় থেকে ঘাট পর্যন্ত লোকাল পরিবহন",
+    "সেন্টমার্টিনে ২ রাত হোটেল (Green Beach Resort / Honeymoon Eco Cottage)",
+    "৮ বেলা খাবার (২টি BBQ সহ)",
+    "গাইড",
+  ],
+  excluded: [
+    "ব্যক্তিগত খরচ",
+  ],
+},
+// ================= SAVARIAN — SAINT MARTIN LUXURY =================
+{
+  id: 923,
+  destinationSlug: "saintmartin",
+  companyId: 4,
+  categories: ["Single", "Family", "Couple", "Group"],
+  title: "সেন্টমার্টিন Luxury Tour",
+  location: "সেন্টমার্টিন",
+  duration: "৪ রাত ৩ দিন",
+  tourStart: "০৩ ডিসেম্বর ২০২৬",
+  image: "/images/destinations/saintmartin.jpg",
+  pricing: { perPerson: 13000, couplePrice: 34000 },
+  description:
+    "সাভারিয়ান ট্যুর এন্ড ট্রাভেল গ্রুপের সেন্টমার্টিন Luxury Tour — নভেম্বর, ডিসেম্বর ও জানুয়ারিতে প্রতি বৃহস্পতিবার রাতে ঢাকা (আরামবাগ) থেকে যাত্রা, সোমবার ভোরে ফেরা। ডিসেম্বরে যাত্রা: ৩, ১০, ১৭, ২৪ ও ৩১ ডিসেম্বর। দাম ৳১৩,০০০ থেকে (৪ জন এক রুমে; ৩ জন ৳১৩,৫০০, ২ জন ৳১৪,০০০)। Eco Divine / Sea View Resort & Sports / Royal Beach Resort-এ সেন্টমার্টিনে ২ রাত। যাওয়া-আসা এসি বিজনেস/স্যুট-ক্লাস বাস, সিটসহ জাহাজ, ৮ বেলা খাবার (২টি BBQ সহ), গাইড। কাপল রুম ৳৩৪,০০০–৬৮,০০০ (রুমভেদে)। স্লিপার সিট +৳১,০০০/জন। বুকিং মানি ৳৫,০০০/জন (ফেরতযোগ্য নয়)।",
+  included: [
+    "ঢাকা–কক্সবাজার–ঢাকা এসি বিজনেস/স্যুট-ক্লাস বাস",
+    "কক্সবাজার–সেন্টমার্টিন যাওয়া-আসা সিটসহ জাহাজ",
+    "ডলফিন মোড় থেকে ঘাট পর্যন্ত লোকাল পরিবহন",
+    "সেন্টমার্টিনে ২ রাত হোটেল (Eco Divine / Sea View Resort & Sports / Royal Beach Resort)",
+    "৮ বেলা খাবার (২টি BBQ সহ)",
+    "গাইড",
+  ],
+  excluded: [
+    "ব্যক্তিগত খরচ",
+  ],
+},
 ];
 
 export default packagesData;
