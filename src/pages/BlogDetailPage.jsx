@@ -10,6 +10,8 @@ import { useEffect, useState } from "react";
 import blogData, { BLOG_CATEGORY_LABELS } from "../data/blogData";
 import packagesData from "../data/packagesData";
 import destinationsData from "../data/destinationsData";
+import Seo from "../components/seo/Seo";
+import { truncate, absoluteUrl, parseBanglaDate, SITE_URL, SITE_NAME } from "../utils/seo";
 
 const BlogDetailPage = () => {
   const { slug } = useParams();
@@ -81,8 +83,29 @@ const BlogDetailPage = () => {
     (d) => d.slug === blog.destinationSlug
   );
 
+  const publishedIso = parseBanglaDate(blog.publishDate);
+  const blogJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: blog.title,
+    description: blog.excerpt || blog.summary,
+    url: absoluteUrl(`/blog/${blog.slug}`),
+    image: blog.coverImage ? absoluteUrl(blog.coverImage) : undefined,
+    datePublished: publishedIso || undefined,
+    author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME },
+    publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME },
+  };
+
   return (
     <div className="bg-sand min-h-screen">
+      <Seo
+        title={blog.title}
+        description={truncate(blog.excerpt || blog.summary || blog.title)}
+        path={`/blog/${blog.slug}`}
+        image={blog.coverImage}
+        type="article"
+        jsonLd={blogJsonLd}
+      />
 
       {/* ================= Progress Bar ================= */}
       <div
@@ -93,6 +116,8 @@ const BlogDetailPage = () => {
       {/* ================= HERO ================= */}
 
       <div
+        role="img"
+        aria-label={`${blog.title} — ভ্রমণ.কম ব্লগ`}
         className="relative h-[420px] md:h-[500px] bg-cover bg-center"
         style={{ backgroundImage: `url(${blog.coverImage})` }}
       >
@@ -200,7 +225,7 @@ const BlogDetailPage = () => {
                       <img
                         src={pkg.image}
                         className="h-44 w-full object-cover group-hover:scale-105 transition duration-500"
-                        alt={pkg.title}
+                        alt={`${pkg.title}, ${pkg.location} ট্যুর প্যাকেজ`}
                        loading="lazy" decoding="async" />
                     </div>
                     <div className="p-5">
@@ -233,7 +258,7 @@ const BlogDetailPage = () => {
                 <Link to={`/destination/${destination.slug}`} className="block overflow-hidden">
                   <img
                     src={destination.gallery[0]}
-                    alt={destination.name}
+                    alt={`${destination.name} ভ্রমণ গন্তব্য`}
                     className="h-36 w-full object-cover hover:scale-105 transition duration-500"
                     loading="lazy"
                     decoding="async"

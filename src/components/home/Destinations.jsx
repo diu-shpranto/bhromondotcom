@@ -73,7 +73,7 @@ const Destinations = () => {
                 <div className="relative h-56 overflow-hidden">
                   <img
                     src={destination.gallery[0]}
-                    alt={destination.name}
+                    alt={`${destination.name} ভ্রমণ গন্তব্য, ${destination.location}`}
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-700"
                     loading="lazy"
                     decoding="async"

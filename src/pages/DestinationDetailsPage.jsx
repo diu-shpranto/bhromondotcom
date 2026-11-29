@@ -4,6 +4,8 @@ import packagesData from "../data/packagesData";
 import companiesData from "../data/companiesData";
 import placesData from "../data/placesData";
 import { useState } from "react";
+import Seo from "../components/seo/Seo";
+import { truncate, absoluteUrl } from "../utils/seo";
 import {
   MapPinIcon,
   CalendarDaysIcon,
@@ -76,12 +78,35 @@ const DestinationDetailsPage = () => {
     e.target.src = "/images/default.jpg";
   };
 
+  const seoDescription = truncate(
+    `${heroDescription} সেরা সময়: ${destination.bestTime}। ${allPackages.length}টি ট্যুর প্যাকেজ, ${placesHere.length}টি জনপ্রিয় স্থান — ভ্রমণ.কম।`
+  );
+  const attractionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    name: destination.name,
+    description: heroDescription,
+    url: absoluteUrl(`/destination/${destination.slug}`),
+    image: destination.gallery?.[0] ? absoluteUrl(destination.gallery[0]) : undefined,
+    touristType: destination.famousFor,
+    isAccessibleForFree: false,
+  };
+
   return (
     <div className="bg-sand min-h-screen">
+      <Seo
+        title={`${destination.name} ভ্রমণ গাইড`}
+        description={seoDescription}
+        path={`/destination/${destination.slug}`}
+        image={destination.gallery?.[0]}
+        jsonLd={attractionJsonLd}
+      />
 
       {/* ================= HERO ================= */}
 
       <div
+        role="img"
+        aria-label={`${destination.name} ভ্রমণ গন্তব্য — ${destination.location}`}
         className={`relative h-[520px] bg-cover bg-center ${destination.gallery?.[0] ? "" : "bg-forest"}`}
         style={
           destination.gallery?.[0]
@@ -225,7 +250,7 @@ const DestinationDetailsPage = () => {
                 >
                   <img
                     src={place.image}
-                    alt={place.name}
+                    alt={`${place.name}, ${destination.name}`}
                     onError={handleImgError}
                     loading="lazy"
                     className="h-52 w-full object-cover group-hover:scale-105 transition"
@@ -291,7 +316,7 @@ const DestinationDetailsPage = () => {
                   >
                     <img
                       src={pkg.image}
-                      alt={pkg.title}
+                      alt={`${pkg.title}, ${pkg.location} ট্যুর প্যাকেজ`}
                       onError={handleImgError}
                       loading="lazy"
                       className="h-52 w-full object-cover"

@@ -1,0 +1,37 @@
+# ভ্রমণ.কম (Bhromondotcom)
+
+> ভ্রমণ.কম — বাংলাদেশের ভ্রমণ তথ্য ও ট্যুর প্যাকেজের স্বাধীন প্ল্যাটফর্ম। সাজেক, কক্সবাজার, সেন্টমার্টিন, বান্দরবান ও সুন্দরবনসহ ৯টি গন্তব্য, ২৪টি ট্যুর প্যাকেজ, ৮টি যাচাই করা ট্রাভেল কোম্পানি, ১৭টি জনপ্রিয় জায়গা ও ভ্রমণ গাইড ব্লগ — সব এক জায়গায়। সাইটটি কোনো আর্থিক লেনদেন, টিকিট বিক্রয় বা সরাসরি বুকিং পরিচালনা করে না; এটি একটি তথ্যভিত্তিক প্ল্যাটফর্ম।
+
+## Brand family
+
+ভ্রমণ.কম XolveKart-এর একটি পণ্য। একই পরিবারের অন্য পণ্য: XolveManager (সেলারদের ব্যবসা পরিচালনার টুল) ও OrderlinkBD (ফেসবুক সেলারদের ল্যান্ডিং পেজ ও অর্ডার ব্যবস্থাপনা)।
+
+- XolveKart (mother brand): https://xolvekart.netlify.app
+- XolveManager: https://xolvemanager.vercel.app
+- OrderlinkBD: https://orderlinkbd.xyz
+
+## Key pages
+
+- Home: https://bhromondotcom.vercel.app/
+- All tour packages: https://bhromondotcom.vercel.app/packages
+- All destinations: https://bhromondotcom.vercel.app/destinations
+- Travel companies: https://bhromondotcom.vercel.app/companies
+- Travel blog: https://bhromondotcom.vercel.app/blog
+- About: https://bhromondotcom.vercel.app/about
+- Contact: https://bhromondotcom.vercel.app/contact
+
+## Popular destinations
+
+- Sajek Valley: https://bhromondotcom.vercel.app/destination/sajek
+- Cox's Bazar: https://bhromondotcom.vercel.app/destination/coxsbazar
+- Saint Martin: https://bhromondotcom.vercel.app/destination/saintmartin
+- Bandarban: https://bhromondotcom.vercel.app/destination/bandarban
+- Sundarban: https://bhromondotcom.vercel.app/destination/sundarban
+- Sylhet: https://bhromondotcom.vercel.app/destination/sylhet
+- Sreemangal: https://bhromondotcom.vercel.app/destination/sreemangal
+- Rangamati: https://bhromondotcom.vercel.app/destination/rangamati
+- Maldives: https://bhromondotcom.vercel.app/destination/maldives
+
+## Sitemap
+
+- https://bhromondotcom.vercel.app/sitemap.xml

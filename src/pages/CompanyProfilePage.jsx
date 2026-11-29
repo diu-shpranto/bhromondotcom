@@ -14,6 +14,8 @@ import {
   ChatBubbleLeftRightIcon,
 } from "@heroicons/react/24/solid";
 import SavedHeart from "../components/packages/SavedHeart";
+import Seo from "../components/seo/Seo";
+import { truncate, absoluteUrl } from "../utils/seo";
 
 const CompanyProfilePage = () => {
   const { id } = useParams();
@@ -50,8 +52,32 @@ const CompanyProfilePage = () => {
 
   const website = company.contact?.website || company.website;
 
+  const companyJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TravelAgency",
+    name: company.name,
+    description: company.description,
+    url: absoluteUrl(`/company/${company.id}`),
+    image: company.logo ? absoluteUrl(company.logo) : undefined,
+    telephone: company.phone || undefined,
+    email: company.email || undefined,
+    address: company.location
+      ? { "@type": "PostalAddress", streetAddress: company.location, addressCountry: "BD" }
+      : undefined,
+    sameAs: [...new Set([company.facebook, company.contact?.facebookPage].filter(Boolean))],
+  };
+
   return (
     <div className="bg-sand min-h-screen pb-32">
+      <Seo
+        title={company.name}
+        description={truncate(
+          `${company.description} ${companyPackages.length}টি ট্যুর প্যাকেজ — ভ্রমণ.কম।`
+        )}
+        path={`/company/${company.id}`}
+        image={company.logo}
+        jsonLd={companyJsonLd}
+      />
 
       {/* ================= FOREST HERO BAND ================= */}
       <div className="bg-forest">
@@ -307,7 +333,7 @@ const CompanyProfilePage = () => {
                   {pkg.image ? (
                     <img
                       src={pkg.image}
-                      alt={pkg.title}
+                      alt={`${pkg.title}, ${pkg.location} ট্যুর প্যাকেজ`}
                       className="h-56 w-full object-cover group-hover:scale-105 transition duration-300"
                       loading="lazy"
                       decoding="async"

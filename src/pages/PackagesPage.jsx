@@ -482,7 +482,7 @@ const PackagesPage = () => {
                   {pkg.image ? (
                     <img
                       src={pkg.image}
-                      alt={pkg.title}
+                      alt={`${pkg.title}, ${pkg.location} ট্যুর প্যাকেজ`}
                       className="w-full h-64 object-cover transition duration-700 group-hover:scale-105"
                       loading="lazy" decoding="async" />
                   ) : (

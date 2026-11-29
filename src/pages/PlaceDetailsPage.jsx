@@ -3,6 +3,8 @@ import placesData from "../data/placesData";
 import packagesData from "../data/packagesData";
 import destinationsData from "../data/destinationsData";
 import companiesData from "../data/companiesData";
+import Seo from "../components/seo/Seo";
+import { truncate, absoluteUrl } from "../utils/seo";
 import {
   MapPinIcon,
   CalendarDaysIcon,
@@ -78,12 +80,35 @@ const PlaceDetailsPage = () => {
     }
   };
 
+  const placeJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    name: place.name,
+    description: place.overview,
+    url: absoluteUrl(`/places/${place.slug}`),
+    image: place.image ? absoluteUrl(place.image) : undefined,
+    isPartOf: destination
+      ? { "@type": "TouristDestination", name: destination.name, url: absoluteUrl(`/destination/${destination.slug}`) }
+      : undefined,
+  };
+
   return (
     <div className="bg-sand min-h-screen">
+      <Seo
+        title={`${place.name} — ${destination ? destination.name : "ভ্রমণ"}`}
+        description={truncate(
+          `${place.overview} ${place.famousFor ? `বিখ্যাত: ${place.famousFor}। ` : ""}সেরা সময়: ${place.bestTime} — ভ্রমণ.কম।`
+        )}
+        path={`/places/${place.slug}`}
+        image={place.image}
+        jsonLd={placeJsonLd}
+      />
 
       {/* ================= HERO ================= */}
 
       <div
+        role="img"
+        aria-label={`${place.name} — ${destination ? destination.name : "ভ্রমণ গন্তব্য"}`}
         className={`relative h-[520px] bg-cover bg-center ${place.image ? "" : "bg-forest"}`}
         style={
           place.image
@@ -259,7 +284,7 @@ const PlaceDetailsPage = () => {
                   >
                     <img
                       src={pkg.image}
-                      alt={pkg.title}
+                      alt={`${pkg.title}, ${pkg.location} ট্যুর প্যাকেজ`}
                       onError={handleImgError}
                       loading="lazy"
                       className="h-52 w-full object-cover"
@@ -326,7 +351,7 @@ const PlaceDetailsPage = () => {
                 >
                   <img
                     src={other.image}
-                    alt={other.name}
+                    alt={`${other.name} — ${destination ? destination.name : "ভ্রমণ গন্তব্য"}`}
                     onError={handleImgError}
                     loading="lazy"
                     className="h-52 w-full object-cover group-hover:scale-105 transition"

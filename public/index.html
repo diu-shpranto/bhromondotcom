@@ -5,14 +5,15 @@
     <link rel="icon" type="image/png" href="/favicon.png?v=2" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#2563eb" />
-    <meta
-      name="description"
-      content="আপনার স্বপ্নের ভ্রমণ সঙ্গী - দেশের সেরা ট্যুর প্যাকেজ, হোটেল বুকিং ও ভ্রমণ গাইড"
-    />
+    <!-- NOTE: description / canonical / Open Graph / Twitter tags are NOT
+         in this template. react-helmet-async owns them (src/components/seo/Seo.jsx):
+         if they were also hardcoded here, every prerendered page would ship
+         DUPLICATE meta tags (template copy + Helmet copy). The prerender step
+         (scripts/prerender.mjs) captures Helmet's tags into each page's HTML. -->
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Bengali:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>ভ্রমণ.কম - আপনার ভ্রমণ সঙ্গী</title>
+    <title>ভ্রমণ.কম | বাংলাদেশের সেরা ট্যুর প্যাকেজ, গাইড ও ভ্রমণ তথ্য</title>
   </head>
   <body>
     <noscript>আপনাকে জাভাস্ক্রিপ্ট চালু করতে হবে এই অ্যাপ ব্যবহার করতে</noscript>

@@ -18,7 +18,7 @@ const PackageCard = ({ pkg }) => {
       <div className="relative overflow-hidden">
         <img
           src={pkg.image}
-          alt={pkg.title}
+          alt={`${pkg.title}, ${pkg.location} ট্যুর প্যাকেজ`}
           className="w-full h-56 object-cover object-center group-hover:scale-105 transition-transform duration-500"
           onError={(e) => {
             e.target.src =

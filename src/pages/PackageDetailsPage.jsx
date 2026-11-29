@@ -3,6 +3,8 @@ import packagesData from "../data/packagesData";
 import companiesData from "../data/companiesData";
 import { motion } from "framer-motion";
 import { useSaved } from "../utils/saved";
+import Seo from "../components/seo/Seo";
+import { truncate, absoluteUrl } from "../utils/seo";
 
 const PackageDetailPage = () => {
   const { id } = useParams();
@@ -27,11 +29,52 @@ const PackageDetailPage = () => {
   const saved = isSaved(pkg.id);
   const companyPhone = company?.contact?.phone || company?.phone;
 
+  const seoDescription = truncate(
+    `${pkg.description} জনপ্রতি ৳${pkg.pricing?.perPerson} থেকে, ${pkg.duration}। ${pkg.location} ভ্রমণ — ভ্রমণ.কম।`
+  );
+  const touristTripJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: pkg.title,
+    description: pkg.description,
+    url: absoluteUrl(`/package/${pkg.id}`),
+    image: pkg.image ? absoluteUrl(pkg.image) : undefined,
+    touristType: pkg.categories,
+    itinerary: {
+      "@type": "ItemList",
+      itemListElement: (pkg.tourPlan || []).map((step, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: step.day,
+        description: step.details,
+      })),
+    },
+    offers: {
+      "@type": "Offer",
+      price: pkg.pricing?.perPerson,
+      priceCurrency: "BDT",
+      availability: "https://schema.org/InStock",
+      url: absoluteUrl(`/package/${pkg.id}`),
+    },
+    provider: company
+      ? { "@type": "TravelAgency", name: company.name, url: company.website || undefined }
+      : undefined,
+  };
+
   return (
     <div className="bg-sand min-h-screen pb-32">
+      <Seo
+        title={pkg.title}
+        description={seoDescription}
+        path={`/package/${pkg.id}`}
+        image={pkg.image}
+        jsonLd={touristTripJsonLd}
+      />
 
       {/* ================= HERO ================= */}
       <div
+        role="img"
+        aria-label={`${pkg.title} — ${pkg.location} ট্যুর প্যাকেজ`}
         className={`relative h-[450px] md:h-[550px] bg-cover bg-center ${pkg.image ? "" : "bg-gradient-to-r from-emerald-500 to-emerald-600"}`}
         style={pkg.image ? { backgroundImage: `url(${pkg.image})` } : undefined}
       >
@@ -156,7 +199,7 @@ const PackageDetailPage = () => {
                   >
                     <img
                       src={place.image}
-                      alt={place.name}
+                      alt={`${place.name}, ${pkg.location}`}
                       className="h-48 w-full object-cover group-hover:scale-105 transition"
                      loading="lazy" decoding="async" />
 

@@ -1,5 +1,8 @@
 import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { HelmetProvider } from "react-helmet-async";
+import RouteSeo from "./components/seo/RouteSeo";
+import NotFoundPage from "./pages/NotFoundPage";
 
 import Layout from "./components/layout/Layout";
 import { AuthProvider } from './context/AuthContext';
@@ -35,8 +38,10 @@ function App() {
   const location = useLocation();
 
   return (
-    <>
+    <HelmetProvider>
       <ScrollToTop />
+      {/* Per-route SEO (static/list pages); detail pages render their own <Seo>. */}
+      <RouteSeo />
  <AuthProvider>
       {/* reducedMotion="user" — সব framer-motion অ্যানিমেশন ব্যবহারকারীর
           prefers-reduced-motion সেটিং মেনে চলে (চালু থাকলে অ্যানিমেশন
@@ -96,13 +101,17 @@ function App() {
 <Route path="/hotel-booking" element={<HotelBookingPage />} />
 
 <Route path="/visa-assistance" element={<VisaAssistancePage />} />
+
+{/* Unknown paths -> 404 page (noindex). Real HTTP 404 comes from
+    build/404.html + vercel.json (no catch-all SPA rewrite). */}
+<Route path="*" element={<NotFoundPage />} />
         </Routes>
           </motion.div>
       </AnimatePresence>
     </Layout>
       </MotionConfig>
     </AuthProvider>
-    </>
+    </HelmetProvider>
   );
 }
 

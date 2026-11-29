@@ -219,6 +219,17 @@ const Footer = () => {
                 </span>
               </span>
             </a>
+            {/* Sibling brand — same XolveKart family (SEO brand-family cross-link) */}
+            <span className="hidden sm:block w-px h-8 bg-white/10" aria-hidden="true" />
+            <a
+              href="https://xolvemanager.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="XolveManager — একই XolveKart পরিবারের পণ্য (নতুন ট্যাবে খুলবে)"
+              className="text-sm font-semibold text-stone-300 hover:text-emerald-400 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded"
+            >
+              XolveManager
+            </a>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
               aria-label="উপরে যান"
