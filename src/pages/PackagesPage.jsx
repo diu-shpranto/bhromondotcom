@@ -31,8 +31,9 @@ const priceRanges = [
   { id: "over10000", label: "৳১০,০০০+", test: (p) => p >= 10000 },
 ];
 
-// Shared filter controls, rendered twice: once inside the sticky card (desktop,
-// always open) and once in the mobile expanded panel (normal flow).
+// Shared filter controls, rendered twice: once in the desktop panel (normal
+// flow — NOT sticky, so it scrolls away and never covers the package cards)
+// and once in the mobile expanded panel (normal flow).
 // `variant` keeps the framer-motion layoutId unique per instance.
 function FilterControls({
   variant,
@@ -346,12 +347,14 @@ const PackagesPage = () => {
         </div>
       )}
 
-      {/* PREMIUM STICKY FILTER — mobile: only the slim bar sticks; the expanded
-          panel is normal flow below it and scrolls away with the page, so an open
-          filter never covers the package cards. Desktop: full panel, always open + sticky. */}
+      {/* FILTER — mobile: only the slim bar sticks; the expanded panel is
+          normal flow below it and scrolls away with the page. Desktop: the
+          full panel is normal flow too (NOT sticky) — it scrolls away with
+          the page, so it never covers the package cards at any scroll
+          position. */}
       <div
-        className={`sticky top-20 z-40 rounded-2xl p-3.5 transition-all duration-500
-        ${filterOpen ? "mb-3" : "mb-8"} md:mb-8
+        className={`sticky top-20 z-40 md:hidden rounded-2xl p-3.5 transition-all duration-500
+        ${filterOpen ? "mb-3" : "mb-8"}
         ${
           scrolled
             ? "bg-white/95 backdrop-blur-xl shadow-xl ring-1 ring-stone-100"
@@ -384,25 +387,26 @@ const PackagesPage = () => {
             <ChevronDownIcon className={`w-4 h-4 transition-transform duration-300 ${filterOpen ? "rotate-180" : ""}`} />
           </button>
         </div>
+      </div>
 
-        {/* Desktop full controls: always open, inside the sticky card */}
-        <div className="hidden md:block">
-          <FilterControls
-            variant="desktop"
-            search={search}
-            setSearch={setSearch}
-            sort={sort}
-            setSort={setSort}
-            category={category}
-            setCategory={setCategory}
-            priceRange={priceRange}
-            setPriceRange={setPriceRange}
-            savedOnly={savedOnly}
-            setSavedOnly={setSavedOnly}
-            savedCount={savedCount}
-            closeMobileFilter={closeMobileFilter}
-          />
-        </div>
+      {/* Desktop full controls: always open, normal flow (NOT sticky) — the
+          panel scrolls away with the page and never covers the cards. */}
+      <div className="hidden md:block rounded-2xl bg-white ring-1 ring-stone-100 shadow-sm p-3.5 mb-8">
+        <FilterControls
+          variant="desktop"
+          search={search}
+          setSearch={setSearch}
+          sort={sort}
+          setSort={setSort}
+          category={category}
+          setCategory={setCategory}
+          priceRange={priceRange}
+          setPriceRange={setPriceRange}
+          savedOnly={savedOnly}
+          setSavedOnly={setSavedOnly}
+          savedCount={savedCount}
+          closeMobileFilter={closeMobileFilter}
+        />
       </div>
 
       {/* Mobile expanded panel — normal flow (NOT sticky): scrolls away with the
