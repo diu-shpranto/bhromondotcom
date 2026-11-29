@@ -112,9 +112,10 @@ function FilterControls({
         {priceRanges.map((range) => {
           const isActive = priceRange === range.id;
           return (
-            <button
+            <motion.button
               key={range.id}
               onClick={() => { setPriceRange(range.id); closeMobileFilter(); }}
+              whileTap={{ scale: 0.95 }}
               className={`px-3 py-1.5 rounded-full text-[12.5px] leading-5 font-medium whitespace-nowrap flex-shrink-0 transition-colors duration-200 ${
                 isActive
                   ? "bg-emerald-600 text-white shadow-sm"
@@ -122,16 +123,17 @@ function FilterControls({
               }`}
             >
               {range.label}
-            </button>
+            </motion.button>
           );
         })}
       </div>
 
       {/* Saved only — "পরে দেখব" তালিকা */}
       <div className="flex flex-wrap gap-2.5">
-        <button
+        <motion.button
           onClick={() => { setSavedOnly(!savedOnly); closeMobileFilter(); }}
           aria-pressed={savedOnly}
+          whileTap={{ scale: 0.95 }}
           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12.5px] leading-5 font-medium whitespace-nowrap transition-colors duration-200 ${
             savedOnly
               ? "bg-rose-600 text-white shadow-sm"
@@ -147,7 +149,7 @@ function FilterControls({
           >
             {savedCount}
           </span>
-        </button>
+        </motion.button>
         {savedOnly && savedCount > 0 && (
           <span className="self-center text-xs text-stone-500">
             সেভ করা {savedCount}টি প্যাকেজ দেখানো হচ্ছে
@@ -457,13 +459,20 @@ const PackagesPage = () => {
       {/* PREMIUM CARD GRID */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
 
-        {filteredPackages.map((pkg) => {
+        {filteredPackages.map((pkg, index) => {
           const inCompare = compareIds.includes(pkg.id);
           return (
           <motion.div
             key={pkg.id}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
             whileHover={{ y: -8 }}
-            transition={{ duration: 0.3 }}
+            transition={{
+              duration: 0.5,
+              ease: [0.25, 0.1, 0.25, 1],
+              delay: Math.min(index, 3) * 0.06,
+            }}
             className="group"
           >
             <div className="block bg-white rounded-3xl ring-1 ring-stone-100 shadow-sm hover:shadow-xl transition overflow-hidden">

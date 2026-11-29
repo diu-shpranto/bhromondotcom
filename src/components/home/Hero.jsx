@@ -170,13 +170,15 @@ const Hero = () => {
                 </div>
 
                 <div className="flex items-end">
-                  <button
+                  <motion.button
                     onClick={handleFinder}
-                    className="w-full lg:w-auto px-6 py-3 bg-[#008F5A] rounded-xl font-semibold text-white hover:bg-forest transition-all duration-200 flex items-center justify-center gap-2 whitespace-nowrap"
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    className="w-full lg:w-auto px-6 py-3 bg-[#008F5A] rounded-xl font-semibold text-white hover:bg-forest transition-colors duration-200 flex items-center justify-center gap-2 whitespace-nowrap"
                   >
                     <MagnifyingGlassIcon className="w-5 h-5" />
                     <span>ট্যুর খুঁজুন</span>
-                  </button>
+                  </motion.button>
                 </div>
               </div>
             </motion.div>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   MapPinIcon,
   StarIcon,
@@ -10,6 +11,10 @@ import {
 import companiesData from "../data/companiesData";
 import packagesData from "../data/packagesData";
 import destinationsData from "../data/destinationsData";
+
+// motion(Link) — কার্ড লিংকেই স্ক্রল রিভিল + hover লিফট (transform শুধু
+// framer-motion চালায়; CSS hover translate সরানো হয়েছে যাতে দ্বন্দ্ব না হয়)।
+const MotionLink = motion(Link);
 
 const CompaniesPage = () => {
   const [search, setSearch] = useState("");
@@ -99,11 +104,20 @@ const CompaniesPage = () => {
           </div>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            {filteredCompanies.map((company) => (
-              <Link
+            {filteredCompanies.map((company, index) => (
+              <MotionLink
                 key={company.id}
                 to={`/company/${company.id}`}
-                className="group flex flex-col bg-white rounded-3xl ring-1 ring-stone-100 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition duration-300 overflow-hidden min-w-0"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                whileHover={{ y: -6 }}
+                transition={{
+                  duration: 0.5,
+                  ease: [0.25, 0.1, 0.25, 1],
+                  delay: Math.min(index, 3) * 0.06,
+                }}
+                className="group flex flex-col bg-white rounded-3xl ring-1 ring-stone-100 shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden min-w-0"
               >
                 {/* LOGO BAND */}
                 <div className="bg-forest flex justify-center py-10 border-b-4 border-amber-500">
@@ -189,7 +203,7 @@ const CompaniesPage = () => {
                     </div>
                   </div>
                 </div>
-              </Link>
+              </MotionLink>
             ))}
           </div>
         )}

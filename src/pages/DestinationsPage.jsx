@@ -1,6 +1,11 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import destinationsData from "../data/destinationsData";
 import { MapPinIcon } from "@heroicons/react/24/solid";
+
+// motion(Link) — কার্ড লিংকেই স্ক্রল রিভিল + hover লিফট (transform শুধু
+// framer-motion চালায়; CSS hover translate সরানো হয়েছে যাতে দ্বন্দ্ব না হয়)।
+const MotionLink = motion(Link);
 
 // Mood tags — same labels as the home destinations grid.
 const MOODS = {
@@ -41,11 +46,20 @@ const DestinationsPage = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {destinationsData.map((destination) => (
-            <Link
+          {destinationsData.map((destination, index) => (
+            <MotionLink
               key={destination.slug}
               to={`/destination/${destination.slug}`}
-              className="group bg-white rounded-3xl ring-1 ring-stone-100 shadow-sm overflow-hidden hover:shadow-xl hover:-translate-y-0.5 transition min-w-0"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              whileHover={{ y: -6 }}
+              transition={{
+                duration: 0.5,
+                ease: [0.25, 0.1, 0.25, 1],
+                delay: Math.min(index, 3) * 0.06,
+              }}
+              className="group bg-white rounded-3xl ring-1 ring-stone-100 shadow-sm overflow-hidden hover:shadow-xl transition-shadow duration-300 min-w-0"
             >
               <div className="relative h-56 overflow-hidden">
                 <img
@@ -78,7 +92,7 @@ const DestinationsPage = () => {
                   সেরা সময়: {destination.bestTime}
                 </p>
               </div>
-            </Link>
+            </MotionLink>
           ))}
         </div>
       </div>

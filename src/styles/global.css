@@ -147,3 +147,20 @@ html, body, #root {
   width: 100%;
   overflow-x: clip;
 }
+
+/* prefers-reduced-motion — চালু থাকলে সব CSS অ্যানিমেশন/ট্রানজিশন
+   কার্যত বন্ধ থাকে (framer-motion-এর জন্য App.js-এ MotionConfig
+   reducedMotion="user" আছে)। */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+}

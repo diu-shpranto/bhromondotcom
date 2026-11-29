@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   MagnifyingGlassIcon,
   TagIcon,
@@ -11,6 +12,10 @@ import {
 import blogData, { BLOG_CATEGORY_LABELS } from "../data/blogData";
 import destinationsData from "../data/destinationsData";
 import { useState } from "react";
+
+// motion(Link) — ব্লগ কার্ড লিংকেই স্ক্রল রিভিল + hover লিফট (transform
+// শুধু framer-motion চালায়; CSS hover translate সরানো হয়েছে যাতে দ্বন্দ্ব না হয়)।
+const MotionLink = motion(Link);
 
 const BlogPage = () => {
   const [search, setSearch] = useState("");
@@ -253,11 +258,20 @@ const BlogPage = () => {
               </div>
             ) : (
               <div className="grid md:grid-cols-2 gap-10">
-                {filteredBlogs.map((blog) => (
-                  <Link
+                {filteredBlogs.map((blog, index) => (
+                  <MotionLink
                     key={blog.id}
                     to={`/blog/${blog.slug}`}
-                    className="group bg-white rounded-3xl shadow-sm ring-1 ring-stone-100 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition duration-300"
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    whileHover={{ y: -6 }}
+                    transition={{
+                      duration: 0.5,
+                      ease: [0.25, 0.1, 0.25, 1],
+                      delay: Math.min(index, 3) * 0.06,
+                    }}
+                    className="group bg-white rounded-3xl shadow-sm ring-1 ring-stone-100 overflow-hidden hover:shadow-xl transition-shadow duration-300"
                   >
                     <div className="overflow-hidden">
                       <img
@@ -297,7 +311,7 @@ const BlogPage = () => {
                         </span>
                       </div>
                     </div>
-                  </Link>
+                  </MotionLink>
                 ))}
               </div>
             )}

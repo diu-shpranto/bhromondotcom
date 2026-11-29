@@ -1,5 +1,5 @@
 import { Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 
 import Layout from "./components/layout/Layout";
 import { AuthProvider } from './context/AuthContext';
@@ -38,8 +38,21 @@ function App() {
     <>
       <ScrollToTop />
  <AuthProvider>
+      {/* reducedMotion="user" — সব framer-motion অ্যানিমেশন ব্যবহারকারীর
+          prefers-reduced-motion সেটিং মেনে চলে (চালু থাকলে অ্যানিমেশন
+          বন্ধ, এলিমেন্ট সঙ্গে সঙ্গে চূড়ান্ত অবস্থায় আসে)। */}
+      <MotionConfig reducedMotion="user">
       <Layout>
         <AnimatePresence mode="wait" initial={false}>
+          {/* হালকা রুট ফেড — পেজ বদলে পুরোনো পেজ মিলিয়ে যায়, নতুনটা
+              ফেড-ইন হয় (0.2s)। Navbar/Footer এর বাইরে, ছোঁয়া হয়নি। */}
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<HomePage />} />
           
@@ -84,8 +97,10 @@ function App() {
 
 <Route path="/visa-assistance" element={<VisaAssistancePage />} />
         </Routes>
+          </motion.div>
       </AnimatePresence>
     </Layout>
+      </MotionConfig>
     </AuthProvider>
     </>
   );
