@@ -3,7 +3,7 @@
 ![React](https://img.shields.io/badge/React-18-blue?logo=react)
 ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3-38BDF8?logo=tailwindcss)
 ![Framer Motion](https://img.shields.io/badge/Framer-Motion-purple)
-![Netlify](https://img.shields.io/badge/Deployed-Netlify-00C7B7?logo=netlify)
+![Vercel](https://img.shields.io/badge/Deployed-Vercel-black?logo=vercel)
 ![Status](https://img.shields.io/badge/Status-Live-success)
 
 ---
@@ -62,5 +62,16 @@
 | Framer Motion | Animation |
 | React Router DOM | Routing |
 | Heroicons | Icons |
-| Netlify | Deployment |
-| GitHub | Version Control
+| Vercel | Deployment |
+| GitHub | Version Control |
+
+---
+
+## ▶️ How to run
+
+```bash
+npm install
+npm start
+```
+
+This starts the development server (Create React App, `react-scripts start`). Open http://localhost:3000 in your browser.
