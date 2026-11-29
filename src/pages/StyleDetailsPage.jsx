@@ -18,7 +18,7 @@ const StyleDetailsPage = () => {
   );
 
   return (
-    <div className="bg-stone-50 min-h-screen py-20 max-w-7xl mx-auto px-6">
+    <div className="bg-stone-50 min-h-screen pt-24 pb-20 md:pt-28 md:pb-20 max-w-7xl mx-auto px-6">
 
       <h1 className="text-3xl md:text-4xl font-bold text-stone-900 mb-4">
         {type} ভ্রমণ

@@ -306,7 +306,7 @@ const PackagesPage = () => {
 
   return (
     <div className="bg-sand">
-    <div className="max-w-7xl mx-auto px-6 py-16">
+    <div className="max-w-7xl mx-auto px-6 pt-24 pb-16 md:pt-28 md:pb-16">
 
       {/* Header */}
       <div className="mb-10">

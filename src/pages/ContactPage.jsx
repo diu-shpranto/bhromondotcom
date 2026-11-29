@@ -9,7 +9,7 @@ const ContactPage = () => {
   return (
     <div className="bg-sand min-h-screen">
       {/* Header Band */}
-      <div className="bg-forest py-16 md:py-20 text-center text-white">
+      <div className="bg-forest py-24 md:py-28 text-center text-white">
         <h1 className="font-display text-4xl md:text-5xl font-bold">
           যোগাযোগ
         </h1>

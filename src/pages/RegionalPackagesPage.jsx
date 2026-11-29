@@ -405,7 +405,7 @@ const RegionalPackagesPage = () => {
   return (
     <div className="min-h-screen bg-stone-50">
       {/* হিরো সেকশন */}
-      <section className="relative bg-gradient-to-r from-[#006B46] to-[#008F5A] py-16">
+      <section className="relative bg-gradient-to-r from-[#006B46] to-[#008F5A] pt-24 pb-16 md:pt-28 md:pb-16">
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute top-0 left-0 w-64 h-64 bg-white/5 rounded-full blur-3xl" />
           <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-400/10 rounded-full blur-3xl" />

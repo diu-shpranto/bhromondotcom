@@ -85,7 +85,7 @@ const SearchPage = () => {
 
   return (
     <div className="bg-stone-50">
-    <div className="max-w-7xl mx-auto px-6 py-16">
+    <div className="max-w-7xl mx-auto px-6 pt-24 pb-16 md:pt-28 md:pb-16">
 
       <div className="mb-10">
         <h1 className="text-3xl md:text-4xl font-bold text-stone-900 mb-2">
