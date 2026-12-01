@@ -805,6 +805,29 @@ categories: ["Single", "Family", "Group"],
     "ব্যক্তিগত খরচ",
   ],
 },
+// ================= SAVARIAN — COX'S BAZAR RELAX =================
+{
+  id: 924,
+  destinationSlug: "coxsbazar",
+  companyId: 4,
+  categories: ["Single", "Family", "Couple", "Group"],
+  title: "SAVARIAN কক্সবাজার Relax Tour",
+  location: "কক্সবাজার",
+  duration: "৩ রাত ২ দিন",
+  tourStart: "০৩ ডিসেম্বর ২০২৬",
+  image: "/images/destinations/coxsbazar.jpg",
+  pricing: { perPerson: 2999 },
+  description:
+    "সাভারিয়ান ট্যুর এন্ড ট্রাভেল গ্রুপের কক্সবাজার Relax Tour — ৩ ও ১০ ডিসেম্বর ২০২৬ রাতে রওনা (দুটোই বৃহস্পতিবার)। দাম ৳২,৯৯৯/জন। রিজার্ভ বাসে যাওয়া-আসা, ৫ বেলা খাবার, হোটেল রুম।",
+  included: [
+    "রিজার্ভ বাস (যাওয়া-আসা)",
+    "৫ বেলা খাবার",
+    "হোটেল রুম",
+  ],
+  excluded: [
+    "ব্যক্তিগত খরচ",
+  ],
+},
 ];
 
 export default packagesData;
