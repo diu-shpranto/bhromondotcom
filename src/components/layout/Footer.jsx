@@ -13,7 +13,7 @@ import {
 } from "react-icons/fa";
 
 const xolveKartSocials = [
-  { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61596943981974", Icon: FaFacebookF },
+  { name: "Facebook", href: "https://www.facebook.com/xolvekart.official", Icon: FaFacebookF },
   { name: "Instagram", href: "https://www.instagram.com/xolvekart/", Icon: FaInstagram },
   { name: "LinkedIn", href: "https://www.linkedin.com/in/xolvekart-company-256471452/", Icon: FaLinkedinIn },
   { name: "YouTube", href: "https://www.youtube.com/@xolvekart", Icon: FaYoutube },
