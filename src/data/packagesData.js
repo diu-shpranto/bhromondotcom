@@ -828,6 +828,28 @@ categories: ["Single", "Family", "Group"],
     "ব্যক্তিগত খরচ",
   ],
 },
+// ================= STG — BANDARBAN & DEBOTAKHUM =================
+{
+  id: 925,
+  destinationSlug: "bandarban",
+  companyId: 5,
+  categories: ["Single", "Family", "Couple", "Group"],
+  title: "STG বান্দরবান ও দেবতাখুম ট্যুর",
+  location: "বান্দরবান",
+  duration: "২ রাত ৩ দিন",
+  tourStart: "১০ ডিসেম্বর ২০২৬",
+  image: "/images/destinations/bandarban.jpg",
+  pricing: { perPerson: 7500 },
+  description:
+    "STG (সাজেক ট্রাভেল গ্রুপ)-এর বান্দরবান ও দেবতাখুম ট্যুর — দেবতাখুম + বান্দরবান সিটি ট্যুর। ডিসেম্বরে যাত্রা: ১০–১২, ১৭–১৯ ও ২৪–২৬ ডিসেম্বর ২০২৬। দাম ৳৭,৫০০/জন।",
+  included: [
+    "দেবতাখুম",
+    "বান্দরবান সিটি ট্যুর",
+  ],
+  excluded: [
+    "ব্যক্তিগত খরচ",
+  ],
+},
 ];
 
 export default packagesData;
