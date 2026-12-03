@@ -230,6 +230,16 @@ const Footer = () => {
             >
               XolveManager
             </a>
+            {/* Sibling brand — same XolveKart family (SEO brand-family cross-link) */}
+            <a
+              href="https://www.orderlinkbd.xyz"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="OrderlinkBD — একই XolveKart পরিবারের পণ্য (নতুন ট্যাবে খুলবে)"
+              className="text-sm font-semibold text-stone-300 hover:text-emerald-400 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded"
+            >
+              OrderlinkBD
+            </a>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
               aria-label="উপরে যান"
