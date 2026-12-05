@@ -190,22 +190,25 @@ categories: ["Single", "Family", "Couple", "Group"],
 
     pricing: {
       perPerson: 6999,
-      couplePrice: null,
+      couplePrice: 16499,
     },
 
     description:
-      "সেন্টমার্টিন দ্বীপ, নাফ নদী ও দারুচিনি দ্বীপ ভ্রমণ। সিজন ১ নভেম্বর ২০২৬ – ১৫ মার্চ ২০২৭; ট্রাভেল পাস ও জনপ্রতি ৳১০০ পরিবেশ ফি লাগবে। জাহাজ: কর্ণফুলী এক্সপ্রেস, বারো আউলিয়া, টেকনাফ। নভেম্বর ২০২৬-এ জাহাজের টিকিটে ৫% ছাড়।",
+      "সেন্টমার্টিন দ্বীপ, নাফ নদী ও দারুচিনি দ্বীপ ভ্রমণ। সিজন ১ নভেম্বর ২০২৬ – ১৫ মার্চ ২০২৭; ট্রাভেল পাস ও জনপ্রতি ৳১০০ পরিবেশ ফি লাগবে। জাহাজ: কর্ণফুলী এক্সপ্রেস, বারো আউলিয়া, টেকনাফ। ডিসেম্বরের যাত্রা: ৯–১২, ১৫–১৮, ১৬–১৯, ২৩–২৬ ডিসেম্বর ২০২৬ — সায়েদাবাদ থেকে সন্ধ্যা ৭টায় রওনা; ফেরা কক্সবাজার থেকে রাত ১১টায়, ঢাকা পৌঁছানো পরের দিন সকাল ৬/৭টা। বুকিং মানি ৳৪,৫০০ (বিকাশে ৳৪,৫৯০)।",
 
     included: [
       "বাস",
       "শিপ টিকেট",
-      "৭ বেলা খাবার",
+      "৮ বেলা খাবার",
       "রিসোর্ট ২ রাত",
     ],
 
     excluded: [
       "মিনারেল ওয়াটার",
       "সার্ভিস চার্জ",
+      "কক্সবাজার থেকে নুনিয়াছড়া ঘাট পর্যন্ত যাতায়াত",
+      "ফিরতি দিনের ডিনার",
+      "হাইওয়ে বিরতির খাবার",
     ],
 
     tourPlan: [
@@ -370,7 +373,7 @@ categories: ["Single", "Family", "Group"],
   duration: "৩ রাত ২ দিন",
   tourStart: "Every Thursday",
   image: "/images/company/btg/packages/cox/coxs.jpg",
-  pricing: { perPerson: 2599, couplePrice: 6499 },
+  pricing: { perPerson: 2499, couplePrice: 6499 },
   description:
     "ভ্রমণ বাড়ির সাপ্তাহিক ট্যুর — প্রতি বৃহস্পতিবার রাতে সায়েদাবাদ থেকে ছাড়ে। হোটেল: Sea Welcome / Grand Beach বা সমমানের। বুকিং: ০১৫৩৩-০৯৬৮০৯।",
   included: [
@@ -443,7 +446,7 @@ categories: ["Single", "Family", "Group"],
   duration: "৪ রাত ৩ দিন",
   tourStart: "Every Thursday",
   image: "/images/company/btg/packages/cox/coxs.jpg",
-  pricing: { perPerson: 5499, couplePrice: 12999 },
+  pricing: { perPerson: 4999, couplePrice: null },
   description:
     "ভ্রমণ বাড়ির সাপ্তাহিক ট্যুর — প্রতি বৃহস্পতিবার রাতে সায়েদাবাদ থেকে ছাড়ে। বিস্তারিত ও বুকিং: ০১৫৩৩-০৯৬৮০৯।",
   included: [ "ঢাকা - কক্সবাজার যাতায়াত", "হোটেলে থাকা", "খাবার", "গাইড সার্ভিস" ],
@@ -472,7 +475,7 @@ categories: ["Single", "Family", "Group"],
   duration: "৪ রাত ৩ দিন",
   tourStart: "Every Thursday",
   image: "/images/company/btg/packages/cox/coxs.jpg",
-  pricing: { perPerson: 3999, couplePrice: null },
+  pricing: { perPerson: 3499, couplePrice: null },
   description:
     "ভ্রমণ বাড়ির সাপ্তাহিক ট্যুর — প্রতি বৃহস্পতিবার রাতে সায়েদাবাদ থেকে ছাড়ে। বিস্তারিত ও বুকিং: ০১৫৩৩-০৯৬৮০৯।",
   included: [ "ঢাকা - কক্সবাজার যাতায়াত", "হোটেলে থাকা", "খাবার", "গাইড সার্ভিস" ],
